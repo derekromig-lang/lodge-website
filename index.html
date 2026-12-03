@@ -1138,4 +1138,620 @@
                     'https://wsrv.nl/?url=https://i.ibb.co/p6TgSgTP/8505-E-Clairmont-St-027.jpg',
                     'https://wsrv.nl/?url=https://i.ibb.co/qXB6dxJ/8505-E-Clairmont-St-030.jpg',
                     'https://wsrv.nl/?url=https://i.ibb.co/LD09tSM8/8505-E-Clairmont-St-025.jpg',
-                    '
+                    'https://wsrv.nl/?url=https://i.ibb.co/SXkv4gZV/8505-E-Clairmont-St-026.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/pB38wBdP/8505-E-Clairmont-St-024.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/0RRnRcFr/8505-E-Clairmont-St-023.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/Fb8F0Q2s/8505-E-Clairmont-St-022.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/wZwPVvVm/8505-E-Clairmont-St-019.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/JwZFLWdF/8505-E-Clairmont-St-020.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/KcdxsLJK/8505-E-Clairmont-St-021.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/Mkr5RVcJ/8505-E-Clairmont-St-018.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/C3NPV1km/8505-E-Clairmont-St-017.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/WvmLX5DG/8505-E-Clairmont-St-016.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/RT9rqwL1/8505-E-Clairmont-St-015.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/274YL6JH/8505-E-Clairmont-St-014.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/jvRTB35Z/8505-E-Clairmont-St-013.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/wFD2byTj/8505-E-Clairmont-St-046.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/pNWTLKn/8505-E-Clairmont-St-043.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/nJFRKc9/8505-E-Clairmont-St-045.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/W40zTcRW/8505-E-Clairmont-St-044.jpg'
+                ],
+                description: 'Welcome to your dream Finger Lakes getaway! Nestled in a serene lake community just 200 yards from the water, this cozy 2-bedroom apartment offers a private deck with stunning lake views, an outdoor gas grill, and an open-air pavilion. Enjoy access to a well-maintained community park featuring a private beach, playground, basketball court, and boat launch. Located minutes from top breweries, wineries, and Bristol Mountain, this retreat is perfect for both relaxation and adventure.',
+                amenities: ['Lake View', 'Private Deck', 'Community Beach Access', 'Gas Grill & Pavilion', 'Semi-Private Park', 'Basketball Court & Playground', 'Wi-Fi', 'Smart TV', 'Fully Equipped Kitchen', 'Shared Laundry'],
+                pricing: {
+                    cleaningFee: 90,
+                    taxRate: 0.08,
+                    getNightlyRate: function(date) {
+                        const m = date.getMonth();
+                        const day = date.getDay();
+                        const isWeekend = (day === 5 || day === 6);
+                        const monthDay = `${m + 1}/${date.getDate()}`;
+                        const isHoliday = [
+                            '1/1', '1/19',
+                            '2/16', '2/17', '2/18', '2/19', '2/20',
+                            '4/14', '4/15', '4/16', '4/17', '4/18',
+                            '5/26',
+                            '10/13',
+                            '11/11',
+                            '11/26', '11/27', '11/28',
+                            '12/24', '12/25', '12/26', '12/27', '12/28', '12/29', '12/30', '12/31'
+                        ].includes(monthDay);
+
+                        if (isHoliday) return 179;
+                        if (m >= 5 && m <= 7) return 179;
+                        
+                        return isWeekend ? 159 : 139;
+                    }
+                }
+            },
+            {
+                id: 'harrolds',
+                title: 'Harrold\'s Hideaway',
+                tagline: 'Coming Soon! A beautiful 3-bedroom, 2-bathroom house on Honeoye Lake.',
+                location: 'Honeoye Lake',
+                type: 'House',
+                comingSoon: true,
+                guests: '6',
+                beds: 3,
+                baths: 2,
+                heroImage: 'https://placehold.co/800x600/eee/888?text=Coming+Soon',
+                calendarSrc: '',
+                gallery: [
+                    'https://placehold.co/800x600/eee/888?text=Coming+Soon'
+                ],
+                description: 'Harrold\'s Hideaway is coming soon to Romig Retreats! This spacious 3-bedroom, 2-bathroom house on Honeoye Lake is currently being prepared for guests. Check back soon for full details, photos, and live availability.',
+                amenities: ['Coming Soon', 'Honeoye Lake Access', 'Air Conditioning', 'Free Parking']
+            },
+            {
+                id: 'trails-end-keuka-lake-house',
+                title: 'Trail\'s End Keuka Lake House',
+                tagline: 'Coming Soon! Waterfront 5-bedroom Keuka Lake retreat with a private dock, lakeside hot tub, and panoramic views.',
+                location: 'Keuka Lake',
+                type: 'Lakefront House',
+                comingSoon: true,
+                petFriendly: true,
+                guests: '10',
+                beds: 5,
+                baths: 3,
+                heroImage: 'https://wsrv.nl/?url=https://i.ibb.co/nNGG3gHS/Gemini-Generated-Image-2vtv322vtv322vtv.jpg',
+                calendarSrc: 'https://calendar.google.com/calendar/embed?src=qehrbndfn3ec4ggas9kgfduoicbrvbu6%40import.calendar.google.com&ctz=America%2FNew_York',
+                gallery: [
+                    'https://wsrv.nl/?url=https://i.ibb.co/nNGG3gHS/Gemini-Generated-Image-2vtv322vtv322vtv.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/hFk04c8X/Gemini-Generated-Image-3btdlt3btdlt3btd.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/YFWVYXPw/Gemini-Generated-Image-p6038sp6038sp603.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/CxLFQWg/Gemini-Generated-Image-3m1d923m1d923m1d.jpg',
+                    'https://wsrv.nl/?url=https://i.ibb.co/23TGdGTq/Gemini-Generated-Image-sghcbmsghcbmsghc.jpg'
+                ],
+                description: 'Coming soon to Romig Retreats! Wake up to panoramic Keuka Lake views from this spacious 5-bedroom, 3-bathroom waterfront retreat on coveted Esperanza Drive in Branchport, NY. Sleeping up to 10 guests and bordering Keuka Lake State Park, this getaway offers direct lake frontage, a private dock, a bubbling lakeside hot tub, three expansive deck levels, and a sun-drenched open-concept great room and chef\'s kitchen just minutes from Finger Lakes wineries and breweries.',
+                amenities: ['Coming Soon', 'Direct Keuka Lake Frontage', 'Private Dock & Swim Access', 'Bubbling Lakeside Hot Tub', '3 Lakeview Deck & Patio Levels', 'Next to Keuka Lake State Park', 'Lakeside Fire Pit', 'Canoe Included', 'Chef\'s Kitchen & Breakfast Bar', 'Indoor Fireplace & Smart TVs', 'Outdoor Grill & Al Fresco Dining', 'Central Air & Heat', 'Hi-Speed Wi-Fi & Washer/Dryer']
+            }
+        ];
+
+        let currentGalleryList = [];
+        let currentLightboxIndex = 0;
+        let showAllGallery = false;
+
+        // Initialize Navigation Dropdown Menu
+        function renderNavDropdown() {
+            const dropdown = document.getElementById('navDropdown');
+            const mobileList = document.getElementById('mobilePropList');
+            if(!dropdown || !mobileList) return;
+            
+            dropdown.innerHTML = propertiesData.map(p => `
+                <a href="javascript:void(0);" onclick="openSubpage('${p.id}'); closeDropdown();" class="block px-4 py-2.5 text-sm text-stone-700 hover:bg-brand-50 hover:text-brand-700 transition-colors">
+                    <div class="font-bold flex items-center justify-between gap-2">
+                        <span>${p.title}</span>
+                        ${p.comingSoon ? '<span class="text-[9px] px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 uppercase tracking-wider font-bold shrink-0">Soon</span>' : ''}
+                    </div>
+                    <div class="text-xs text-stone-400">${p.location}</div>
+                </a>
+            `).join('');
+
+            mobileList.innerHTML = propertiesData.map(p => `
+                <a href="javascript:void(0);" onclick="openSubpage('${p.id}'); toggleMobileMenu();" class="block py-1 text-sm font-medium text-stone-700 hover:text-brand-600">
+                    ${p.title} ${p.comingSoon ? '<span class="text-[10px] text-amber-700 font-bold">(Coming Soon)</span>' : ''}
+                </a>
+            `).join('');
+        }
+
+        // Render Homepage Properties Grid
+        function renderPropertiesGrid() {
+            const grid = document.getElementById('propertiesGrid');
+            if (!grid) return;
+
+            grid.innerHTML = propertiesData.map(p => `
+                <a href="javascript:void(0);" onclick="openSubpage('${p.id}')" class="group bg-white rounded-3xl overflow-hidden shadow-sm hover:shadow-xl border border-stone-200 transition-all duration-300 flex flex-col h-full cursor-pointer">
+                    <div class="relative h-64 overflow-hidden bg-stone-100">
+                        <img src="${p.heroImage}" alt="${p.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" onerror="this.src='https://placehold.co/800x600/eee/888?text=Image+Unavailable'">
+                        <div class="absolute top-4 left-4 bg-white/90 backdrop-blur-sm px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider text-brand-700 shadow-sm">
+                            ${p.type}
+                        </div>
+                        ${p.comingSoon ? `
+                        <div class="absolute top-4 right-4 bg-amber-500 text-white px-3 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-md flex items-center gap-1">
+                            <i class="fa-solid fa-clock text-[9px]"></i> Coming Soon
+                        </div>` : ''}
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col">
+                        <div class="flex items-center gap-2 text-xs text-stone-400 font-medium uppercase tracking-wider mb-2">
+                            <i class="fa-solid fa-location-dot"></i> ${p.location}
+                        </div>
+                        <h3 class="font-serif text-2xl font-bold text-stone-900 group-hover:text-brand-700 transition-colors mb-2">${p.title}</h3>
+                        <p class="text-stone-600 text-sm line-clamp-2 font-light mb-4">${p.tagline}</p>
+                        
+                        <div class="grid grid-cols-3 gap-2 mt-auto pt-4 border-t border-stone-100 text-center text-xs text-stone-500 font-medium">
+                            <div><i class="fa-solid fa-user-group mb-1 block text-brand-400 text-sm"></i> ${p.guests} Max</div>
+                            <div><i class="fa-solid fa-bed mb-1 block text-brand-400 text-sm"></i> ${p.beds} Beds</div>
+                            <div><i class="fa-solid fa-bath mb-1 block text-brand-400 text-sm"></i> ${p.baths} Baths</div>
+                        </div>
+                        
+                        <div class="mt-4 pt-4 border-t border-stone-100 flex items-center justify-between">
+                            <span class="text-xs font-bold ${p.comingSoon ? 'text-amber-700' : 'text-brand-800'} uppercase tracking-wider group-hover:translate-x-1 transition-transform inline-flex items-center gap-1">
+                                ${p.comingSoon ? 'Preview Property & Join Waitlist' : 'View Retreat Details'} <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </span>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        // Window Load Handler
+        window.addEventListener('DOMContentLoaded', () => {
+            renderNavDropdown();
+            renderPropertiesGrid();
+        });
+
+        // Page Navigation Controller
+        function showPage(viewName) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.add('hidden'));
+            if(viewName === 'home') {
+                document.getElementById('homeView').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if(viewName === 'subpage') {
+                document.getElementById('subpageView').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            } else if(viewName === 'confirmation') {
+                document.getElementById('confirmationView').classList.remove('hidden');
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // Toggle Navigation Dropdowns
+        function toggleDropdown(e) {
+            e.stopPropagation();
+            const dropdown = document.getElementById('navDropdown');
+            dropdown.classList.toggle('hidden');
+        }
+
+        function closeDropdown() {
+            const dropdown = document.getElementById('navDropdown');
+            if(dropdown) dropdown.classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobileMenu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', () => {
+            closeDropdown();
+        });
+
+        // Current Active Property Store
+        let currentActiveProperty = null;
+
+        // Render Gallery Thumbnails (falls back to direct ibb.co, then hides broken cards cleanly)
+        function handleGalleryImgError(imgEl) {
+            const src = imgEl.getAttribute('src') || '';
+            if (src.startsWith('https://wsrv.nl/?url=')) {
+                imgEl.src = src.replace('https://wsrv.nl/?url=', '');
+            } else if (imgEl.parentElement && imgEl.parentElement.parentElement && imgEl.parentElement.parentElement.id === 'subpageGalleryGrid') {
+                imgEl.parentElement.remove();
+            } else {
+                imgEl.src = 'https://placehold.co/800x600/eee/888?text=Photo+Unavailable';
+            }
+        }
+
+        function renderSubpageGallery() {
+            const galleryGrid = document.getElementById('subpageGalleryGrid');
+            const actionsBox = document.getElementById('subpageGalleryActions');
+            const toggleBtn = document.getElementById('toggleAllPhotosBtn');
+            const countSpan = document.getElementById('subpagePhotoCount');
+
+            const total = currentGalleryList.length;
+            countSpan.textContent = total > 1 ? `(${total} Photos)` : '';
+
+            const visibleList = showAllGallery ? currentGalleryList : currentGalleryList.slice(0, 8);
+
+            galleryGrid.innerHTML = visibleList.map((imgUrl, index) => `
+                <div onclick="openLightbox(${index})" class="relative h-48 md:h-56 cursor-pointer group overflow-hidden bg-stone-100 ${index === 0 ? 'col-span-2 row-span-2 h-full min-h-[380px]' : ''}">
+                    <img src="${imgUrl}" alt="Property Photo ${index + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" onerror="handleGalleryImgError(this)">
+                    <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <i class="fa-solid fa-expand text-white text-2xl drop-shadow-md"></i>
+                    </div>
+                </div>
+            `).join('');
+
+            if (total > 8) {
+                actionsBox.classList.remove('hidden');
+                toggleBtn.textContent = showAllGallery
+                    ? 'Show Fewer Photos'
+                    : `View All ${total} Photos`;
+            } else {
+                actionsBox.classList.add('hidden');
+            }
+        }
+
+        function toggleAllGalleryPhotos() {
+            showAllGallery = !showAllGallery;
+            renderSubpageGallery();
+        }
+
+        // Open Individual Property Subpage
+        function openSubpage(propertyId) {
+            const prop = propertiesData.find(p => p.id === propertyId);
+            if (!prop) return;
+
+            currentActiveProperty = prop;
+            showAllGallery = false;
+
+            // Update Breadcrumb & Header
+            document.getElementById('subpageBreadcrumb').textContent = `Home / ${prop.title}`;
+            document.getElementById('subpageTag').textContent = prop.type;
+            document.getElementById('subpageLocation').textContent = prop.location;
+            document.getElementById('subpageTitle').textContent = prop.title;
+            document.getElementById('subpageTagline').textContent = prop.tagline;
+
+            // Coming Soon Badge & Sidebar State
+            const headerComingSoon = document.getElementById('subpageComingSoonBadge');
+            const comingSoonBox = document.getElementById('comingSoonNoticeBox');
+            const sidebarEyebrow = document.getElementById('sidebarEyebrow');
+            const sidebarHeading = document.getElementById('sidebarHeading');
+            const sidebarBadge = document.getElementById('sidebarBadge');
+            const submitBtn = document.getElementById('bookingSubmitBtn');
+            const sidebarFooterNote = document.getElementById('sidebarFooterNote');
+
+            if (prop.comingSoon) {
+                headerComingSoon.classList.remove('hidden');
+                comingSoonBox.classList.remove('hidden');
+                sidebarEyebrow.textContent = 'Coming Soon';
+                sidebarHeading.textContent = 'Join Waitlist';
+                sidebarBadge.textContent = 'Not Yet Available';
+                sidebarBadge.className = 'text-xs font-semibold px-2.5 py-1 bg-amber-100 border border-amber-300 text-amber-900 rounded-md';
+                submitBtn.innerHTML = `<i class="fa-solid fa-bell text-xs opacity-85"></i> <span>Notify Me When Available</span>`;
+                sidebarFooterNote.textContent = 'No payment required — Priority launch notification';
+            } else {
+                headerComingSoon.classList.add('hidden');
+                comingSoonBox.classList.add('hidden');
+                sidebarEyebrow.textContent = 'Reserve Direct';
+                sidebarHeading.textContent = 'Book Your Dates';
+                sidebarBadge.textContent = 'Best Price Guarantee';
+                sidebarBadge.className = 'text-xs font-semibold px-2.5 py-1 bg-stone-100 border border-stone-200 text-stone-600 rounded-md';
+                submitBtn.innerHTML = `<i class="fa-solid fa-calendar-check text-xs opacity-85"></i> <span>Reserve Now</span>`;
+                sidebarFooterNote.textContent = 'Direct Booking Guarantee & Instant Confirmation';
+            }
+
+            // Key Specs
+            document.getElementById('specGuests').textContent = prop.guests;
+            document.getElementById('specBeds').textContent = prop.beds;
+            document.getElementById('specBaths').textContent = prop.baths;
+            document.getElementById('specType').textContent = prop.type;
+
+            // Overview & Amenities
+            document.getElementById('subpageDescription').textContent = prop.description;
+
+            const amenitiesContainer = document.getElementById('subpageAmenities');
+            amenitiesContainer.innerHTML = prop.amenities.map(item => `
+                <div class="flex items-center gap-3 p-3 rounded-xl bg-stone-50 border border-stone-200/60">
+                    <i class="fa-solid fa-check text-brand-600 text-sm"></i>
+                    <span class="text-xs font-semibold text-stone-700">${item}</span>
+                </div>
+            `).join('');
+
+            // Gallery Grid
+            currentGalleryList = prop.gallery;
+            renderSubpageGallery();
+
+            // Embed Live Google Calendar
+            const calContainer = document.getElementById('calendarContainer');
+            if (prop.calendarSrc) {
+                calContainer.innerHTML = `
+                    <iframe src="${prop.calendarSrc}" style="border: 0" width="100%" height="500" frameborder="0" scrolling="no"></iframe>
+                `;
+            } else {
+                calContainer.innerHTML = `
+                    <div class="p-12 text-center text-stone-500">
+                        <i class="fa-solid fa-calendar-xmark text-4xl mb-3 text-stone-300"></i>
+                        <p class="text-sm font-medium">Calendar & booking dates coming soon for this property.</p>
+                    </div>
+                `;
+            }
+
+            // Toggle Pet Friendly Booking Options
+            const petContainer = document.getElementById('petSelectContainer');
+            const guestContainer = document.getElementById('guestSelectContainer');
+            if (petContainer && guestContainer) {
+                if (prop.petFriendly) {
+                    petContainer.classList.remove('hidden');
+                    guestContainer.classList.remove('col-span-2');
+                } else {
+                    petContainer.classList.add('hidden');
+                    guestContainer.classList.add('col-span-2');
+                    const petDropdown = document.getElementById('bookingPetCount');
+                    if (petDropdown) petDropdown.value = '0 Pets';
+                }
+            }
+
+            // Reset Booking Form Calculator
+            document.getElementById('bookingCheckIn').value = '';
+            document.getElementById('bookingCheckOut').value = '';
+            document.getElementById('bookingPetCount').value = '0 Pets';
+            document.getElementById('priceBreakdownContainer').classList.add('hidden');
+
+            showPage('subpage');
+        }
+
+        // Live Dynamic Booking Price Calculator
+        function calculateBookingPrice() {
+            if (!currentActiveProperty || !currentActiveProperty.pricing) {
+                document.getElementById('priceBreakdownContainer').classList.add('hidden');
+                return;
+            }
+
+            const checkInVal = document.getElementById('bookingCheckIn').value;
+            const checkOutVal = document.getElementById('bookingCheckOut').value;
+
+            if (!checkInVal || !checkOutVal) {
+                document.getElementById('priceBreakdownContainer').classList.add('hidden');
+                return;
+            }
+
+            const startDate = new Date(checkInVal + 'T00:00:00');
+            const endDate = new Date(checkOutVal + 'T00:00:00');
+
+            if (endDate <= startDate) {
+                document.getElementById('priceBreakdownContainer').classList.add('hidden');
+                return;
+            }
+
+            let totalAccommodation = 0;
+            let nightsCount = 0;
+            let curr = new Date(startDate);
+
+            while (curr < endDate) {
+                totalAccommodation += currentActiveProperty.pricing.getNightlyRate(curr);
+                nightsCount++;
+                curr.setDate(curr.getDate() + 1);
+            }
+
+            // Calculate Pet Fee ($100 for 1st pet, +$75 for 2nd pet = $175 max)
+            const petSelection = document.getElementById('bookingPetCount')?.value || '0 Pets';
+            let petFee = 0;
+            if (petSelection === '1 Pet') petFee = 100;
+            else if (petSelection === '2 Pets') petFee = 175;
+
+            const cleaningFee = currentActiveProperty.pricing.cleaningFee || 0;
+            const subtotalBeforeTax = totalAccommodation + petFee + cleaningFee;
+            const taxAmount = Math.round(subtotalBeforeTax * (currentActiveProperty.pricing.taxRate || 0));
+            const grandTotal = subtotalBeforeTax + taxAmount;
+
+            document.getElementById('priceNightsLabel').textContent = `${nightsCount} Night${nightsCount > 1 ? 's' : ''} Stay`;
+            document.getElementById('priceNightsSubtotal').textContent = `$${totalAccommodation.toLocaleString()}`;
+
+            const petFeeRow = document.getElementById('pricePetFeeRow');
+            if (petFee > 0) {
+                document.getElementById('pricePetFeeLabel').textContent = `Pet Fee (${petSelection})`;
+                document.getElementById('pricePetFee').textContent = `$${petFee.toLocaleString()}`;
+                petFeeRow.classList.remove('hidden');
+            } else {
+                petFeeRow.classList.add('hidden');
+            }
+
+            document.getElementById('priceCleaningFee').textContent = `$${cleaningFee.toLocaleString()}`;
+            document.getElementById('priceTax').textContent = `$${taxAmount.toLocaleString()}`;
+            document.getElementById('priceGrandTotal').textContent = `$${grandTotal.toLocaleString()}`;
+
+            document.getElementById('priceBreakdownContainer').classList.remove('hidden');
+        }
+
+        // Helper to reliably dispatch emails via FormSubmit
+        async function dispatchEmailNotification(subject, fields) {
+            try {
+                const response = await fetch('https://formsubmit.co/ajax/Derek.Romig@gmail.com', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        _subject: subject,
+                        _captcha: 'false',
+                        _template: 'table',
+                        ...fields
+                    })
+                });
+                if (response.ok) return true;
+            } catch (err) {
+                console.warn('AJAX dispatch fallback triggered:', err);
+            }
+
+            try {
+                const tempForm = document.createElement('form');
+                tempForm.method = 'POST';
+                tempForm.action = 'https://formsubmit.co/Derek.Romig@gmail.com';
+                tempForm.target = 'hiddenEmailTarget';
+                tempForm.style.display = 'none';
+
+                const allFields = {
+                    _subject: subject,
+                    _captcha: 'false',
+                    _template: 'table',
+                    ...fields
+                };
+
+                Object.entries(allFields).forEach(([key, val]) => {
+                    const input = document.createElement('input');
+                    input.type = 'hidden';
+                    input.name = key;
+                    input.value = val;
+                    tempForm.appendChild(input);
+                });
+
+                document.body.appendChild(tempForm);
+                tempForm.submit();
+                setTimeout(() => tempForm.remove(), 3000);
+                return true;
+            } catch (fallbackErr) {
+                console.warn('Fallback form dispatch failed:', fallbackErr);
+                return false;
+            }
+        }
+
+        // Handle Direct Booking / Waitlist Form Action
+        async function handleDirectBooking(event) {
+            event.preventDefault();
+            const guestName = document.getElementById('bookingGuestName').value.trim();
+            const email = document.getElementById('bookingGuestEmail').value.trim();
+            const phone = document.getElementById('bookingGuestPhone').value.trim();
+            const checkIn = document.getElementById('bookingCheckIn').value;
+            const checkOut = document.getElementById('bookingCheckOut').value;
+            const guests = document.getElementById('bookingGuestCount').value;
+            const pets = document.getElementById('bookingPetCount').value;
+            const submitBtn = document.getElementById('bookingSubmitBtn');
+
+            if (!checkIn || !checkOut) {
+                return;
+            }
+
+            const isComingSoon = Boolean(currentActiveProperty && currentActiveProperty.comingSoon);
+            const originalBtnHtml = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = `<i class="fa-solid fa-circle-notch fa-spin text-xs"></i> <span>${isComingSoon ? 'Joining Waitlist...' : 'Reserving Your Dates...'}</span>`;
+
+            const grandTotalEl = document.getElementById('priceGrandTotal');
+            const totalText = (grandTotalEl && !document.getElementById('priceBreakdownContainer').classList.contains('hidden'))
+                ? grandTotalEl.textContent
+                : (isComingSoon ? 'Coming Soon — Priority Waitlist' : 'Custom Quote / Standard Rate');
+
+            const propertyTitle = currentActiveProperty ? currentActiveProperty.title : 'Romig Retreats Property';
+
+            await dispatchEmailNotification(
+                `${isComingSoon ? 'WAITLIST INQUIRY' : 'NEW RESERVATION REQUEST'}: ${propertyTitle} (${checkIn} to ${checkOut})`,
+                {
+                    Request_Type: isComingSoon ? 'Coming Soon Priority Waitlist' : 'Direct Reservation Request',
+                    Property: propertyTitle,
+                    Guest_Name: guestName,
+                    Guest_Email: email,
+                    Guest_Phone: phone,
+                    Check_In: checkIn,
+                    Check_Out: checkOut,
+                    Number_of_Guests: guests,
+                    Number_of_Pets: pets,
+                    Total_Populated_Amount: totalText
+                }
+            );
+
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = originalBtnHtml;
+            document.getElementById('directBookingForm').reset();
+            document.getElementById('priceBreakdownContainer').classList.add('hidden');
+
+            document.getElementById('confirmationMessageBox').textContent = isComingSoon
+                ? `"Thank you for your interest in ${propertyTitle}! This property is not yet open for instant booking, so we've added you to our priority waitlist for ${checkIn} to ${checkOut} and will reach out as soon as reservations launch."`
+                : `"Thank you for booking with us, your dates have been temporarily blocked off for you. A secure link will be sent to you to pay for your stay. You can pay 50% of your stay now and the rest the day before you arrive or you can pay the whole thing today. We look forward to hosting you!"`;
+
+            document.getElementById('confirmationSummaryBox').innerHTML = `
+                <div class="font-bold text-stone-900 border-b border-stone-200 pb-2 mb-2">${isComingSoon ? 'Waitlist Request Summary' : 'Reservation Summary'}</div>
+                <div class="flex justify-between"><span>Property:</span> <span class="font-semibold text-stone-900">${propertyTitle}</span></div>
+                <div class="flex justify-between"><span>Guest:</span> <span class="font-semibold text-stone-900">${guestName} (${email})</span></div>
+                <div class="flex justify-between"><span>Dates:</span> <span class="font-semibold text-stone-900">${checkIn} to ${checkOut}</span></div>
+                <div class="flex justify-between"><span>Party Size:</span> <span class="font-semibold text-stone-900">${guests}, ${pets}</span></div>
+                <div class="flex justify-between border-t border-stone-200 pt-2 mt-2"><span>Status / Total:</span> <span class="font-bold text-brand-800">${totalText}</span></div>
+            `;
+
+            showPage('confirmation');
+        }
+
+        // Handle Contact Form Submission
+        async function handleContactSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const nameInput = form.querySelector('input[type="text"]');
+            const emailInput = form.querySelector('input[type="email"]');
+            const messageInput = form.querySelector('textarea');
+            const submitBtn = form.querySelector('button[type="submit"]');
+
+            const originalBtnText = submitBtn.textContent;
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Sending Inquiry...';
+
+            await dispatchEmailNotification(
+                `NEW GENERAL INQUIRY from ${nameInput.value.trim()}`,
+                {
+                    Name: nameInput.value.trim(),
+                    Email: emailInput.value.trim(),
+                    Message: messageInput.value.trim()
+                }
+            );
+
+            form.reset();
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Inquiry Sent! Thank You';
+            submitBtn.classList.replace('bg-brand-800', 'bg-green-700');
+
+            setTimeout(() => {
+                submitBtn.textContent = originalBtnText;
+                submitBtn.classList.replace('bg-green-700', 'bg-brand-800');
+            }, 4000);
+        }
+
+        // Lightbox Gallery Controls
+        function updateLightboxView() {
+            const img = document.getElementById('lightboxImg');
+            const counter = document.getElementById('lightboxCounter');
+            img.onerror = () => handleGalleryImgError(img);
+            img.src = currentGalleryList[currentLightboxIndex];
+            if (counter) {
+                counter.textContent = `Photo ${currentLightboxIndex + 1} of ${currentGalleryList.length}`;
+            }
+        }
+
+        function openLightbox(index) {
+            if (!currentGalleryList || currentGalleryList.length === 0) return;
+            currentLightboxIndex = index;
+            const lightbox = document.getElementById('lightbox');
+            updateLightboxView();
+            lightbox.classList.remove('hidden');
+            lightbox.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const lightbox = document.getElementById('lightbox');
+            lightbox.classList.add('hidden');
+            lightbox.classList.remove('flex');
+        }
+
+        function nextLightboxImage() {
+            if (!currentGalleryList || currentGalleryList.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex + 1) % currentGalleryList.length;
+            updateLightboxView();
+        }
+
+        function prevLightboxImage() {
+            if (!currentGalleryList || currentGalleryList.length === 0) return;
+            currentLightboxIndex = (currentLightboxIndex - 1 + currentGalleryList.length) % currentGalleryList.length;
+            updateLightboxView();
+        }
+
+        // Keyboard navigation for Lightbox
+        document.addEventListener('keydown', (e) => {
+            const lightbox = document.getElementById('lightbox');
+            if (lightbox && !lightbox.classList.contains('hidden')) {
+                if (e.key === 'Escape') closeLightbox();
+                if (e.key === 'ArrowRight') nextLightboxImage();
+                if (e.key === 'ArrowLeft') prevLightboxImage();
+            }
+        });
+    </script>
+</body>
+</html>
